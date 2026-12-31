@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>KABE 壁紙</title>
+<style>
+:root{
+  --bg:#f7f5ef; --surface:#fffdf8; --surface2:#efeadf; --ink:#2b2b28; --muted:#7a766b;
+  --line:#ddd6c7; --ai:#35586b; --ai-soft:#e4ebee; --shu:#c2402a; --shu-soft:#f7e8e2;
+  --gold:#b98a2f; --ok:#2e7d5b; --shadow:none;
+  --radius:6px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#22211d;--surface:#2b2a25;--surface2:#33322b;--ink:#f2eee3;--muted:#a49d8d;--line:#45433a;--ai:#8fb4c7;--ai-soft:#2e3d45;--shu:#e0785f;--shu-soft:#40302a;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Zen Kaku Gothic New",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+button:active{transform:translateY(1px)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 96px}
+.wrap.narrow{max-width:760px}
+.hidden{display:none!important}
+
+/* ---------- wallpaper app ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);;border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 6px 4px 0;text-align:left;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.logo-mark{width:34px;height:34px;border-radius:4px;background:var(--ai);color:#fff;display:grid;place-items:center;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:17px;flex:none;letter-spacing:0;line-height:1}
+@media(prefers-color-scheme:dark){.logo-mark{color:#12202b}}
+.logo-text b{font-family:"Zen Kaku Gothic New";font-size:19px;letter-spacing:.14em;display:block;line-height:1.1}
+.logo-text span{font-size:10px;letter-spacing:.32em;color:var(--muted);display:block}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:17px}
+.icon-btn.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+.search-row{max-width:1080px;margin:0 auto;padding:0 16px 12px}
+.search-row input{width:100%;height:44px;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:0 14px;outline:none}
+.search-row input:focus{border-color:var(--ai)}
+.hero{margin-top:18px;border-radius:6px;overflow:hidden;position:relative;min-height:190px;display:flex;align-items:flex-end;box-shadow:none;cursor:pointer;border:0;width:100%;text-align:left;padding:0}
+.hero-art{position:absolute;inset:0}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-txt{position:relative;padding:20px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.hero-txt small{letter-spacing:.3em;font-size:10px;font-weight:700}
+.hero-txt h1{margin:4px 0 2px;font-size:26px;font-weight:900}
+.hero-txt p{margin:0;font-size:13px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 16px;font-size:14px;font-weight:500;min-height:38px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin:22px 2px 12px}
+.sec-head h2{margin:0;font-size:17px;font-weight:900;letter-spacing:.04em}
+.sec-head span{font-size:11px;letter-spacing:.24em;color:var(--muted)}
+.sec-head .count{margin-left:auto;letter-spacing:0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{border:0;padding:0;background:none;text-align:left}
+.tile-art{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:9/15.5;box-shadow:none}
+.tile-art svg{width:100%;height:100%;display:block;transition:transform .35s ease}
+.tile:hover .tile-art svg{transform:scale(1.04)}
+.fav{position:absolute;top:8px;right:8px;width:36px;height:36px;min-height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#8a9793;font-size:16px;display:grid;place-items:center;z-index:2}
+.fav.on{color:var(--shu)}
+.tile-meta{display:flex;align-items:baseline;gap:8px;padding:8px 2px 0}
+.tile-meta b{font-size:14px}
+.tile-meta span{font-size:11px;color:var(--muted);letter-spacing:.14em}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:36px 20px;text-align:center;color:var(--muted);background:var(--surface)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);;border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.bottomnav button{background:none;border:0;padding:8px 0 10px;font-size:11px;letter-spacing:.18em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px}
+.bottomnav button i{font-style:normal;font-size:19px;line-height:1}
+.bottomnav button.on{color:var(--ink);font-weight:700}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(12,18,17,.62);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.modal{background:var(--surface);border-radius:6px;width:100%;max-width:400px;max-height:92dvh;overflow:auto;padding:16px;box-shadow:none}
+.preview-art{border-radius:5px;overflow:hidden;aspect-ratio:9/15;max-height:58dvh;margin:0 auto;width:min(100%,300px)}
+.preview-art svg{width:100%;height:100%;display:block}
+.modal h3{margin:14px 0 2px;font-size:18px}
+.modal .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 16px;font-weight:700;font-size:14px;min-height:44px}
+.btn.primary{background:var(--ai);border-color:var(--ai);color:#fff}
+@media(prefers-color-scheme:dark){.btn.primary{color:#12202b}}
+.btn.rose{background:var(--shu);border-color:var(--shu);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{flex:1}
+
+/* ---------- couple zone ---------- */
+.couple-top{display:flex;align-items:center;gap:10px;padding:16px 0 4px}
+.couple-top .room{font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.couple-top h1{margin:2px 0 0;font-size:22px;font-weight:900}
+.hide-btn{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:8px 14px;font-size:13px;font-weight:700;flex:none}
+.hero-card{margin-top:16px;border-radius:6px;padding:24px 20px;color:#fff;position:relative;overflow:hidden;background:var(--ai);box-shadow:none}
+.hero-card::after{content:"";position:absolute;right:-46px;top:-46px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 26px rgba(255,255,255,.06),0 0 0 54px rgba(255,255,255,.04)}
+.hero-card small{letter-spacing:.3em;font-size:10px;font-weight:700;opacity:.85}
+.hero-names{font-size:24px;font-weight:900;margin:6px 0 0;position:relative;z-index:1}
+.hero-names .heart{color:#ffb3a3}
+.hero-days{display:flex;align-items:baseline;gap:8px;margin-top:10px;position:relative;z-index:1}
+.hero-days b{font-size:56px;line-height:1;font-family:"Zen Kaku Gothic New";font-weight:900}
+.hero-days span{font-size:14px;opacity:.9}
+.hero-sub{margin:10px 0 0;font-size:13px;opacity:.92;position:relative;z-index:1;line-height:1.7}
+.module-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.module-nav a{text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:9px 15px;font-size:13px;font-weight:700;min-height:38px;display:inline-flex;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:none;scroll-margin-top:18px}
+.card-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.card-head .no{font-family:"Zen Kaku Gothic New";font-size:11px;letter-spacing:.2em;color:var(--shu);font-weight:900}
+.card-head h2{margin:0;font-size:17px;font-weight:900}
+.card-head span{margin-left:auto;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.card p.desc{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.7}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:11px 13px;outline:none;min-height:44px}
+.field textarea{resize:vertical;min-height:64px;line-height:1.6}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ai)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}.two.keep{grid-template-columns:1fr 1fr}}
+.big-q{font-size:19px;font-weight:900;line-height:1.55;margin:4px 0 16px}
+.saved-note{background:var(--ai-soft);border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.8;margin-top:12px}
+.draw-stage{border:1px dashed var(--line);border-radius:5px;background:var(--bg);min-height:118px;display:grid;place-items:center;text-align:center;padding:20px 16px;margin-bottom:14px}
+.draw-stage .result{font-size:19px;font-weight:900;line-height:1.6}
+.draw-stage .tags{margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.tag{font-size:11px;letter-spacing:.1em;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:4px 10px;color:var(--muted);font-weight:700}
+.draw-stage .placeholder{color:var(--muted);font-size:14px;line-height:1.7}
+.spinning .result{animation:blurPulse .12s infinite alternate}
+@keyframes blurPulse{from{opacity:.35;transform:translateY(2px)}to{opacity:1;transform:none}}
+.note-paper{background:var(--shu-soft);border-radius:5px;padding:20px;min-height:110px;display:grid;place-items:center;text-align:center;margin-bottom:14px}
+.note-paper p{margin:0;font-size:17px;font-weight:700;line-height:1.85}
+.mood-person{margin-bottom:16px}
+.mood-person>b{font-size:14px;display:block;margin-bottom:8px}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mood{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px 4px;font-size:13px;font-weight:700;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mood i{font-style:normal;font-size:20px;line-height:1}
+.mood.on{border-color:var(--shu);background:var(--shu-soft)}
+.history{margin-top:6px;border-top:1px solid var(--line)}
+.history div{display:flex;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.history time{color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.counter{border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:16px;text-align:center;position:relative;overflow:visible}
+.counter .ic{font-size:26px;line-height:1}
+.counter b{display:block;font-size:38px;font-family:"Zen Kaku Gothic New";font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.counter span{font-size:12px;color:var(--muted);letter-spacing:.14em}
+.counter .today{display:block;margin-top:2px;color:var(--shu);font-weight:700;letter-spacing:0}
+.counter .btn{width:100%;margin-top:12px}
+.undo{margin-top:8px;background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;min-height:36px;padding:6px}
+.float-heart{position:absolute;left:50%;top:26%;font-size:22px;pointer-events:none;animation:floatUp 1s ease-out forwards;z-index:3}
+@keyframes floatUp{to{transform:translate(-50%,-72px) scale(1.35) rotate(-8deg);opacity:0}}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:640px){.photo-grid{grid-template-columns:repeat(3,1fr)}}
+.photo{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--bg)}
+.photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.photo figcaption{padding:9px 11px;font-size:13px;line-height:1.55}
+.photo figcaption time{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.photo .del{margin:0 11px 11px;background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;padding:6px 0;min-height:36px}
+figure{margin:0}
+.turn{text-align:center;font-size:13px;color:var(--muted);margin:0 0 12px}
+.turn b{color:var(--shu)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:4px;font-weight:700;font-size:14px;padding:10px 4px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:4px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88vw;text-align:center;box-shadow:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.new-pop{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:90;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--shu);border-radius:5px;padding:13px 15px;transform:translateY(-130%);transition:transform .35s;cursor:pointer;max-width:520px;margin:0 auto}
+.new-pop.show{transform:translateY(0)}
+.new-pop small{display:block;font-size:10px;letter-spacing:.3em;color:var(--shu);font-weight:800;margin-bottom:3px}
+.new-pop b{font-size:15px}.new-pop p{margin:2px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.photo .pending{color:var(--shu);font-size:11px;letter-spacing:.14em}
+.photo a{display:block}
+.danger-zone{margin-top:26px;text-align:center}
+.danger-zone button{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;min-height:40px;padding:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+/* 日式工具風：細線、小標籤、方角、數字對齊 */
+body{font-feature-settings:"tnum" 1}
+.card-head span,.sec-head span,.field label{letter-spacing:.22em}
+.btn,.chip,.mood,.seg button,.module-nav a{min-height:52px}
+.sync-status{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:10px;line-height:1.7}
+.sync-status b{color:var(--ai)}
+.room-code{font-family:ui-monospace,monospace;font-size:22px;letter-spacing:.28em;font-weight:800;color:var(--shu)}
+.note-item{border-top:1px solid var(--line);padding:10px 2px;font-size:14px;line-height:1.7}
+.note-item time{color:var(--muted);font-size:11px;display:block}
+.me-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.me-seg button{border:1px solid var(--line);background:var(--bg);border-radius:4px;font-weight:700;min-height:52px}
+.me-seg button.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+
+/* 時間軸・回憶錄・存檔 */
+.tl{position:relative;margin-top:8px;padding-left:22px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl-day{position:relative;margin:18px 0 8px;font-weight:900;font-size:14px;letter-spacing:.06em}
+.tl-day:before{content:"";position:absolute;left:-20px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--shu);border:2px solid var(--surface)}
+.tl-day span{color:var(--muted);font-size:11px;letter-spacing:.18em;margin-left:8px;font-weight:700}
+.tl-item{position:relative;border-top:1px solid var(--line);padding:10px 2px;font-size:14px;line-height:1.7}
+.tl-item .kind{font-size:10px;letter-spacing:.22em;color:var(--ai);font-weight:900;display:block}
+.tl-item time{color:var(--muted);font-size:11px}
+.memoir-date{font-size:11px;letter-spacing:.28em;color:var(--shu);font-weight:900}
+.memoir-body{font-size:18px;font-weight:700;line-height:1.8;margin:12px 0}
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.badge{border:1px solid var(--line);border-radius:4px;padding:10px 6px;text-align:center;font-size:12px;background:var(--bg);color:var(--muted)}
+.badge.on{border-color:var(--gold);color:var(--ink);background:var(--shu-soft)}
+.badge b{display:block;font-size:20px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;letter-spacing:.16em;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- ============ 壁紙 App（偽裝層） ============ -->
+<div id="wallApp">
+  <header class="topbar">
+    <div class="topbar-in">
+      <button class="logo" id="logoBtn" aria-label="KABE 壁紙">
+        <span class="logo-mark">壁</span>
+        <span class="logo-text"><b>KABE</b><span>壁紙 · WALLPAPER</span></span>
+      </button>
+      <div class="top-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="搜尋壁紙">⌕</button>
+        <button class="icon-btn" id="favToggle" aria-label="只看收藏">♡</button>
+      </div>
+    </div>
+    <div class="search-row hidden" id="searchRow">
+      <input id="searchInput" type="search" placeholder="搜尋壁紙名稱或分類…" autocomplete="off">
+    </div>
+  </header>
+
+  <main class="wrap">
+    <button class="hero" id="heroTile" aria-label="今日精選壁紙">
+      <span class="hero-art" id="heroArt"></span>
+      <span class="hero-txt">
+        <small>TODAY'S PICK · 今日精選</small>
+        <h1 id="heroName">—</h1>
+        <p>點開預覽，下載成你的手機桌布</p>
+      </span>
+    </button>
+
+    <nav class="chips" id="catChips" aria-label="壁紙分類"></nav>
+
+    <div class="sec-head">
+      <h2 id="gridTitle">全部壁紙</h2><span>COLLECTION</span>
+      <span class="count" id="gridCount"></span>
+    </div>
+    <div class="grid" id="wallGrid"></div>
+    <div class="empty hidden" id="wallEmpty">這裡還沒有壁紙。<br>換個分類，或先去收藏幾張喜歡的。</div>
+
+    <footer class="foot">
+      <span>KABE 壁紙 · 每日更新</span>
+      <span>版本 1.0.0</span>
+    </footer>
+  </main>
+
+  <nav class="bottomnav" aria-label="主要導覽">
+    <div class="bottomnav-in">
+      <button id="navHome" class="on"><i>▦</i>首頁</button>
+      <button id="navFav"><i>♡</i>收藏</button>
+      <button id="navShuffle"><i>⇄</i>隨機一張</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ 情侶專區（隱藏層） ============ -->
+<div id="coupleApp" class="hidden">
+  <main class="wrap narrow">
+    <div class="couple-top">
+      <div>
+        <div class="room">FUTARI NO HEYA · 二人の部屋</div>
+        <h1>我們的房間</h1>
+      </div>
+      <button class="hide-btn" id="hideBtn">回到壁紙</button>
+    </div>
+
+    <section class="hero-card">
+      <small>TOGETHER</small>
+      <div class="hero-names" id="heroNames">我們</div>
+      <div class="hero-days"><b id="daysCount">—</b><span>天，在一起</span></div>
+      <p class="hero-sub" id="heroSub">先在下面設定你們的名字和在一起的那天。</p>
+    </section>
+
+    <nav class="module-nav">
+      <a href="#m-setup">設定</a><a href="#m-question">每日一問</a><a href="#m-date">約會抽籤</a>
+      <a href="#m-note">情話</a><a href="#m-mood">心情</a><a href="#m-counter">親親抱抱</a>
+      <a href="#m-timeline">時間軸</a><a href="#m-photo">回憶</a><a href="#m-archive">存檔</a><a href="#m-tonight">今晚</a><a href="#m-game">小遊戲</a>
+    </nav>
+
+    <section class="card" id="m-setup">
+      <div class="card-head"><span class="no">01</span><h2>我們是誰</h2><span>SETUP</span></div>
+      <p class="desc">任何一對情侶都能用：填上兩個人的名字和在一起的日子，下面所有功能都會變成你們的。資料只存在這支手機的瀏覽器裡。</p>
+      <div class="two">
+        <div class="field"><label for="nameA">第一個人</label><input id="nameA" maxlength="12" placeholder="例如：小甯"></div>
+        <div class="field"><label for="nameB">第二個人</label><input id="nameB" maxlength="12" placeholder="例如：寶貝"></div>
+      </div>
+      <div class="field"><label for="startDate">在一起的那天</label><input id="startDate" type="date" aria-label="在一起的那天"></div>
+      <div class="field"><label>我是誰（這支手機）</label>
+        <div class="me-seg" id="meSeg"><button data-me="a">我是第一個人</button><button data-me="b">我是第二個人</button></div>
+      </div>
+      <div class="field"><label for="roomInput">房間代碼（兩個人用同一組，就會同步）</label>
+        <input id="roomInput" maxlength="8" placeholder="例如：K7M2QX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em">
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="createRoom">建立新房間</button>
+        <button class="btn" id="joinRoom">用代碼加入</button>
+      </div>
+      <div class="sync-status" id="syncStatus">尚未同步：先建立房間，或輸入對方給你的代碼加入。他在那邊寫的，你這邊重新整理就看得到。</div>
+      <div class="btn-row" style="margin-top:10px"><button class="btn primary" id="saveSetup">儲存，開始用</button><button class="btn" id="syncNow">↻ 同步最新</button></div>
+    </section>
+
+    <section class="card" id="m-question">
+      <div class="card-head"><span class="no">02</span><h2>每日一問</h2><span>DAILY</span></div>
+      <p class="desc" id="qDateLabel">每天一題，兩個人各自回答，寫完再一起看。</p>
+      <div class="big-q" id="dailyQ">—</div>
+      <div class="field"><label id="labelAnsA" for="ansA">我的回答</label><textarea id="ansA" maxlength="300" placeholder="寫下來…"></textarea></div>
+      <div class="field"><label id="labelAnsB" for="ansB">對方的回答</label><textarea id="ansB" maxlength="300" placeholder="換他寫…"></textarea></div>
+      <div class="btn-row">
+        <button class="btn primary" id="saveAnswer">儲存今天的回答</button>
+        <button class="btn" id="anotherQ">換一題</button>
+      </div>
+      <div class="saved-note hidden" id="answerSaved"></div>
+    </section>
+
+    <section class="card" id="m-date">
+      <div class="card-head"><span class="no">03</span><h2>約會抽籤</h2><span>DATE IDEA</span></div>
+      <p class="desc">想不到去哪就抽，抽到什麼就去什麼，不准耍賴。</p>
+      <div class="draw-stage" id="dateStage"><div class="placeholder">按下抽籤，<br>今天的行程交給命運。</div></div>
+      <div class="btn-row"><button class="btn rose" id="drawDate">抽一個約會</button></div>
+    </section>
+
+    <section class="card" id="m-note">
+      <div class="card-head"><span class="no">04</span><h2>情話產生器</h2><span>LOVE NOTE</span></div>
+      <p class="desc">說不出口的時候，先抽一句，複製傳給他。</p>
+      <div class="seg" id="noteTone">
+        <button data-tone="soft" class="on">溫柔</button>
+        <button data-tone="play">俏皮</button>
+        <button data-tone="serious">認真</button>
+      </div>
+      <div class="note-paper"><p id="noteText">按下面的按鈕，抽一句給他的話。</p></div>
+      <div class="btn-row">
+        <button class="btn rose" id="genNote">抽一句</button>
+        <button class="btn" id="copyNote">複製</button>
+      </div>
+    </section>
+
+    <section class="card" id="m-mood">
+      <div class="card-head"><span class="no">05</span><h2>今天的心情</h2><span>MOOD</span></div>
+      <p class="desc">各點一個，不用解釋。對方看到就懂。</p>
+      <div class="mood-person"><b id="moodNameA">第一個人</b><div class="moods" data-who="a"></div></div>
+      <div class="mood-person"><b id="moodNameB">第二個人</b><div class="moods" data-who="b"></div></div>
+      <div class="saved-note hidden" id="moodSummary"></div>
+      <div class="history" id="moodHistory"></div>
+    </section>
+
+    <section class="card" id="m-notes">
+      <div class="card-head"><span class="no">05B</span><h2>留言小紙條</h2><span>NOTES</span></div>
+      <p class="desc">寫給對方的話。他在那邊寫，你這邊看得到；你寫的，他也看得到。</p>
+      <div class="field"><label for="noteInput">寫一句給他</label><textarea id="noteInput" maxlength="200" placeholder="例如：今天回家抱一下"></textarea></div>
+      <div class="btn-row"><button class="btn rose" id="addNote">貼上小紙條</button></div>
+      <div id="noteList" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card" id="m-counter">
+      <div class="card-head"><span class="no">06</span><h2>親親抱抱計數器</h2><span>COUNTER</span></div>
+      <p class="desc">親一下按一下，抱一下按一下。累積起來很可觀。</p>
+      <div class="counter-grid">
+        <div class="counter" id="kissBox">
+          <div class="ic">💋</div><b id="kissTotal">0</b><span>次親親</span>
+          <span class="today" id="kissToday">今天 0 次</span>
+          <button class="btn rose" id="addKiss">親一下 +1</button>
+          <button class="undo" id="undoKiss">按錯了，減一</button>
+        </div>
+        <div class="counter" id="hugBox">
+          <div class="ic">🫂</div><b id="hugTotal">0</b><span>次抱抱</span>
+          <span class="today" id="hugToday">今天 0 次</span>
+          <button class="btn primary" id="addHug">抱一下 +1</button>
+          <button class="undo" id="undoHug">按錯了，減一</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="m-photo">
+      <div class="card-head"><span class="no">07</span><h2>照片回憶</h2><span>MEMORY</span></div>
+      <p class="desc">把合照放進來，寫一句話、選日期。接上後台後照片存到你的 Google 雲端相簿，兩個人都看得到；沒接後台先存這支手機。</p>
+      <div class="field"><label for="photoCaption">這張照片的故事</label><input id="photoCaption" maxlength="60" placeholder="例如：第一次一起看海"></div>
+      <div class="field"><label for="photoDate">照片日期</label><input type="date" id="photoDate"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="pickPhoto">選照片加入相簿（可多選）</button>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" multiple class="hidden">
+      <div class="sync-status" id="photoStatus"></div>
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="empty hidden" id="photoEmpty" style="margin-top:14px">還沒有回憶照片，先放第一張進來。</div>
+    </section>
+
+    <section class="card" id="m-tonight">
+      <div class="card-head"><span class="no">08</span><h2>今晚做什麼</h2><span>TONIGHT</span></div>
+      <p class="desc">給今晚一點小安排。浪漫就好，兩個人都舒服最重要。</p>
+      <div class="seg" id="tonightLevel">
+        <button data-level="warm" class="on">溫馨</button>
+        <button data-level="heart">心動</button>
+        <button data-level="surprise">小驚喜</button>
+      </div>
+      <div class="draw-stage" id="tonightStage"><div class="placeholder">選一個氛圍，<br>抽今晚的安排。</div></div>
+      <div class="btn-row"><button class="btn rose" id="drawTonight">抽今晚的安排</button></div>
+    </section>
+
+    <section class="card" id="m-game">
+      <div class="card-head"><span class="no">09</span><h2>真心話大冒險</h2><span>GAME</span></div>
+      <p class="turn" id="turnLabel">輪到 <b>—</b></p>
+      <div class="draw-stage" id="gameStage"><div class="placeholder">選真心話或大冒險，<br>輕鬆版，不為難人。</div></div>
+      <div class="btn-row">
+        <button class="btn primary" id="drawTruth">真心話</button>
+        <button class="btn rose" id="drawDare">大冒險</button>
+      </div>
+      <div class="btn-row" style="margin-top:10px">
+        <button class="btn ghost" id="nextTurn">換下一個人</button>
+      </div>
+    </section>
+
+    
+    <section class="card" id="m-timeline">
+      <div class="card-head"><span class="no">10</span><h2>我們的時間軸</h2><span>TIMELINE</span></div>
+      <p class="desc">每件事都記日期：回答、心情、小紙條、親親抱抱、照片和手寫紀錄，自動排成一條線。偶爾進來，會跳出以前的回憶。</p>
+      <div class="stat-row"><div class="stat"><b id="statDays">0</b><span>有紀錄的天</span></div><div class="stat"><b id="statStreak">0</b><span>連續打卡</span></div><div class="stat"><b id="statTotal">0</b><span>全部紀錄</span></div></div>
+      <div class="btn-row"><button class="btn rose" id="randomMemoir">🎞 隨機跳一個回憶</button><button class="btn" id="todayTaskBtn">抽今日雙人任務</button></div>
+      <div class="saved-note hidden" id="todayTask"></div>
+      <div class="badge-grid" id="badges"></div>
+      <div style="height:14px"></div>
+      <div class="two keep"><div class="field"><label for="recDate">日期</label><input id="recDate" type="date"></div>
+      <div class="field"><label for="recKind">種類</label><select id="recKind"><option>約會</option><option>紀念日</option><option>旅行</option><option>日常</option><option>第一次</option><option>吵架和好</option><option>禮物</option></select></div></div>
+      <div class="field"><label for="recTitle">標題</label><input id="recTitle" maxlength="40" placeholder="例如：第一次一起看海"></div>
+      <div class="field"><label for="recText">寫下來</label><textarea id="recText" maxlength="300" placeholder="那天發生什麼？以後跳回憶錄會看到這段。"></textarea></div>
+      <div class="btn-row"><button class="btn primary" id="addRecord">＋ 記到時間軸</button></div>
+      <nav class="chips" id="tlFilter"></nav>
+      <div class="tl" id="timeline"></div>
+    </section>
+
+    <section class="card" id="m-archive">
+      <div class="card-head"><span class="no">11</span><h2>存檔</h2><span>ARCHIVE</span></div>
+      <p class="desc">把全部紀錄存成檔案帶走：JSON 可以還原，文字版可以直接看、傳給對方留念。換手機前先匯出。</p>
+      <div class="btn-row"><button class="btn primary" id="exportJson">匯出存檔 JSON</button><button class="btn" id="exportTxt">匯出回憶錄文字</button></div>
+      <div class="btn-row" style="margin-top:10px"><button class="btn ghost" id="importBtn">匯入存檔還原</button></div>
+      <input type="file" id="importInput" accept="application/json,.json" class="hidden">
+      <div class="saved-note" id="archiveInfo">尚未匯出。</div>
+    </section>
+    <div class="danger-zone">
+      <button id="resetAll">清除這支手機上的全部紀錄</button>
+    </div>
+  </main>
+</div>
+
+<!-- 壁紙預覽 -->
+<div class="overlay hidden" id="previewOverlay" role="dialog" aria-modal="true" aria-label="壁紙預覽">
+  <div class="modal">
+    <div class="preview-art" id="previewArt"></div>
+    <h3 id="previewName">—</h3>
+    <p class="sub" id="previewCat">—</p>
+    <div class="btn-row">
+      <button class="btn primary" id="downloadBtn">下載壁紙</button>
+      <button class="btn" id="previewFav">收藏</button>
+      <button class="btn ghost" id="previewClose">關閉</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="overlay hidden" id="memoirOverlay" role="dialog" aria-modal="true" aria-label="回憶錄">
+  <div class="modal">
+    <div class="memoir-date" id="memoirLabel">MEMOIR · 回憶錄</div>
+    <h3 id="memoirTitle">那一天</h3>
+    <p class="sub" id="memoirWhen"></p>
+    <div class="memoir-body" id="memoirBody"></div>
+    <div class="btn-row"><button class="btn rose" id="memoirAgain">再跳一個</button><button class="btn primary" id="memoirClose">收好，回到現在</button></div>
+  </div>
+</div>
+<div class="new-pop" id="newPop" role="alert" aria-live="polite"><small>NEW · 新訊息</small><b id="newPopTitle"></b><p id="newPopBody"></p></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= 資料 ================= */
+var WALLPAPERS=[
+ {id:"w01",name:"瀨戶內海的清晨",cat:"風景",c:["#f6c177","#e88ca0","#7fb3c8"],motif:"sun"},
+ {id:"w02",name:"京都竹林",cat:"植物",c:["#dfeeda","#7ba889","#2f5d46"],motif:"lines"},
+ {id:"w03",name:"銀河鐵道",cat:"夜空",c:["#141b3d","#3b4a8a","#8fb7d9"],motif:"stars"},
+ {id:"w04",name:"抹茶拿鐵",cat:"抽象",c:["#f3ead8","#b7c99a","#6d8f5a"],motif:"waves"},
+ {id:"w05",name:"富士山下",cat:"風景",c:["#cfe4f2","#7fa8c9","#33506e"],motif:"mountain"},
+ {id:"w06",name:"櫻吹雪",cat:"植物",c:["#fdeef2","#f4b8c9","#c97b96"],motif:"petals"},
+ {id:"w07",name:"極簡白",cat:"極簡",c:["#ffffff","#eceff0","#c9d4d6"],motif:"circle"},
+ {id:"w08",name:"深海藍",cat:"抽象",c:["#0d2b3e","#17557a","#3f9db8"],motif:"waves"},
+ {id:"w09",name:"月亮與貓",cat:"夜空",c:["#1d2340","#4a4a7a","#e8d9a0"],motif:"moon"},
+ {id:"w10",name:"向日葵田",cat:"植物",c:["#fdf3c9","#f2c94c","#7a9a4e"],motif:"sun"},
+ {id:"w11",name:"陶土色塊",cat:"抽象",c:["#e8d5c4","#c98a5e","#8a5a3b"],motif:"blocks"},
+ {id:"w12",name:"雪國",cat:"風景",c:["#eef4f8","#b9d2e4","#5e7f9c"],motif:"mountain"},
+ {id:"w13",name:"一筆圓相",cat:"極簡",c:["#f7f4ec","#e3dccb","#3a3a36"],motif:"enso"},
+ {id:"w14",name:"紫陽花雨",cat:"植物",c:["#e6e2f4","#9a8fd0","#5a5490"],motif:"petals"},
+ {id:"w15",name:"夕燒小站",cat:"風景",c:["#f9d976","#e07a5f","#5b3a5e"],motif:"sun"},
+ {id:"w16",name:"墨流し",cat:"抽象",c:["#ececec","#9aa5a8","#23282a"],motif:"waves"},
+ {id:"w17",name:"流星雨",cat:"夜空",c:["#0b1026","#26356e","#a8c8ec"],motif:"stars"},
+ {id:"w18",name:"窗邊的綠",cat:"極簡",c:["#f2f5ee","#c4d6b8","#5f7f52"],motif:"circle"}
+];
+var CATS=["全部","風景","抽象","植物","夜空","極簡"];
+var QUESTIONS=[
+ "第一次見到對方時，你心裡在想什麼？","對方哪一個小習慣最讓你心動？","如果明天放假一天，你想跟對方去哪裡？",
+ "你覺得我們最像的一點是什麼？","對方說過哪一句話，你到現在還記得？","最近一次因為對方笑出來，是什麼事？",
+ "你希望我們十年後過著怎樣的生活？","對方累的時候，你最想為他做什麼？","我們之間哪一個回憶，你想重播一百次？",
+ "你覺得自己被愛的瞬間通常是什麼時候？","如果可以替對方實現一個願望，你會選什麼？","對方哪一點跟你完全相反，但你很喜歡？",
+ "吵架的時候，你最希望對方先做什麼？","你最近有什麼小煩惱，想讓對方知道？","一起吃過最好吃的一餐是哪一頓？",
+ "你覺得我們是怎麼慢慢變熟的？","對方的聲音、味道、擁抱，你最喜歡哪一個？","如果我們養一隻寵物，你想養什麼、叫什麼名字？",
+ "你希望對方多常跟你說什麼話？","最近有沒有哪一刻，你覺得「還好有他在」？","你想跟對方一起學什麼新東西？",
+ "對方做什麼事的時候，你覺得他最帥／最美？","我們的約會裡，哪一次最像電影？","你有什麼事一直想跟對方道謝？",
+ "如果今晚只能做一件事，你想跟對方做什麼？","你覺得愛情裡最重要的是什麼？","對方哪個表情你一看就知道他在想什麼？",
+ "你希望我們保持哪一個專屬的小儀式？","今年想跟對方一起完成什麼事？","用一句話形容現在的我們。"
+];
+var DATE_IDEAS=[
+ {t:"去夜市，一人挑三樣小吃分著吃",tags:["便宜","熱鬧"]},{t:"找一間沒去過的咖啡店，坐一下午",tags:["放鬆","聊天"]},
+ {t:"去看海，什麼都不做，就坐著",tags:["療癒","免費"]},{t:"一起逛超市，回家煮一頓飯",tags:["在家","溫馨"]},
+ {t:"騎車去沒去過的小鎮亂晃",tags:["探險","半天"]},{t:"去書店，各挑一本書送對方",tags:["文青","驚喜"]},
+ {t:"看一場早場電影，再吃早午餐",tags:["輕鬆","上午"]},{t:"去公園野餐，帶水果和三明治",tags:["戶外","便宜"]},
+ {t:"拍一組情侶照，不用修圖的那種",tags:["回憶","好玩"]},{t:"去唱KTV，只唱情歌對唱",tags:["好玩","室內"]},
+ {t:"逛花市，買一束花回家插",tags:["浪漫","小錢"]},{t:"一起運動：散步、打球或游泳",tags:["健康","流汗"]},
+ {t:"去美術館或展覽，假裝很懂",tags:["文青","室內"]},{t:"找一間甜點店，把招牌都點一輪",tags:["甜的","幸福"]},
+ {t:"開車去看夕陽，帶熱飲",tags:["浪漫","黃昏"]},{t:"在家拼一幅拼圖，配音樂",tags:["在家","安靜"]},
+ {t:"去夾娃娃，夾到的都送對方",tags:["好玩","戰利品"]},{t:"重走第一次約會的路線",tags:["回憶","心動"]},
+ {t:"一起做手作：陶藝、烘焙或畫畫",tags:["體驗","紀念品"]},{t:"去泡溫泉或足湯，放鬆一下",tags:["放鬆","冬天"]},
+ {t:"夜晚去看星星，帶毯子",tags:["浪漫","夜晚"]},{t:"交換一天的行程安排權",tags:["驚喜","信任"]},
+ {t:"去市場買菜，挑戰一百元煮一餐",tags:["挑戰","好玩"]},{t:"什麼都不安排，牽手散步一小時",tags:["免費","最簡單"]}
+];
+var NOTES={
+ soft:["{B}，跟你一起的日子，我很喜歡。","今天也辛苦了，回家抱一下。","不用做什麼特別的，你在就很好。","謝謝你，總是把我放在心上。","想到你，心就安靜下來了。","我們慢慢來，一起把日子過好。","你笑的時候，我也跟著開心。","有你在的地方，就是我想回去的地方。"],
+ play:["{B}，你被我預約了，這輩子不退貨。","警告：你再這麼可愛，我要親你了。","我的手機桌布是你，心裡的桌布也是你。","你欠我一個抱抱，利息每天增加。","跟你在一起，我的快樂超標了，要罰你陪我。","你是我的充電器，抱一下就滿格。","今天的我也想黏著你，請批准。","{B}，你是我抽到最好的籤。"],
+ serious:["{B}，我想跟你一起，把未來一格一格填滿。","不管日子好壞，我都想站在你旁邊。","謝謝你選擇我，我也會一直選擇你。","我們不完美，但我們一起努力，這就夠了。","你的夢想，我想陪你一起完成。","吵架可以，但不能放手，這是我們的約定。","我想陪你從現在，走到頭髮白了還牽手。","愛你不是一時，是我每天的決定。"]
+};
+var MOODS=[["😊","開心"],["🥰","想你"],["😌","平靜"],["😴","好累"],["🥺","想抱抱"],["😤","有點煩"]];
+var TONIGHT={
+ warm:["泡兩杯熱飲，窩在沙發看一部老電影","幫對方按摩肩頸十分鐘，換人再來","一起洗水果，邊吃邊聊今天的事","把燈調暗，放喜歡的音樂，慢慢聊天","寫一張小卡片，塞進對方包包裡","一起敷面膜，拍一張搞笑合照"],
+ heart:["放一首慢歌，在客廳牽手跳一支舞","對看一分鐘不笑場，輸的人親對方","互相說三件最近讓你心動的小事","燭光晚餐：在家點蠟燭吃外帶也浪漫","幫對方吹頭髮，慢慢來","牽手去樓下散步，買一支冰淇淋分著吃"],
+ surprise:["偷偷準備對方愛吃的小點心，藏在冰箱","錄一段語音告白，傳給對方當睡前聽","佈置一個小角落：燈串、毯子、兩杯飲料","寫一封信，約好一年後一起打開","學一句情話用外語說給對方聽","準備一個小禮物，不用貴，心意到就好"]
+};
+var TRUTH=["你第一次心動是什麼時候？","我做過最讓你感動的事是什麼？","你最喜歡我哪一個表情？","你有什麼小秘密一直沒跟我說？","如果我們吵架，你最怕我說什麼？","你覺得我們最適合一起做什麼事？","我哪個習慣你嘴上嫌棄、其實很喜歡？","你夢想中的約會長什麼樣子？","你什麼時候最想我？","用三個詞形容我。"];
+var DARE=["抱著對方十秒不放開","用最甜的聲音叫對方十次","幫對方按摩一分鐘","模仿對方生氣的樣子","唱一句情歌給對方聽","親對方的額頭一下","說十句誇獎對方的話，不能停","牽著手轉三圈","餵對方吃一口東西","做一個最可愛的表情給對方看"];
+
+/* ================= 狀態 ================= */
+var KEY="kabe_couple_v1";
+var state=load();
+function load(){
+  var d={nameA:"",nameB:"",startDate:"",answers:{},moods:{},kiss:0,hug:0,byDate:{},photos:[],favs:[],roomCode:"",me:"a",notes:[],records:[],lastMemoir:"",memoirSeen:0,taskDone:{}};
+  try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in d){if(p[k]!==undefined)d[k]=p[k];}}}catch(e){}
+  return d;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}
+  catch(e){toast("空間不夠了，刪幾張照片再試");}
+}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2200);}
+function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parseDate(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function nameA(){return state.nameA||"第一個人";}
+function nameB(){return state.nameB||"第二個人";}
+
+/* ================= 壁紙圖案 ================= */
+function artSVG(w){
+  var id=w.id+Math.random().toString(36).slice(2,7);
+  var shapes="";
+  var m=w.motif;
+  if(m==="sun")shapes='<circle cx="50" cy="38" r="17" fill="#fff" opacity=".85"/><path d="M0 78 Q25 62 50 76 T100 74 V100 H0 Z" fill="'+w.c[2]+'" opacity=".55"/><path d="M0 88 Q30 76 55 86 T100 84 V100 H0 Z" fill="'+w.c[2]+'" opacity=".8"/>';
+  else if(m==="mountain")shapes='<circle cx="76" cy="22" r="9" fill="#fff" opacity=".8"/><path d="M-10 100 L38 34 L66 72 L82 48 L112 100 Z" fill="'+w.c[2]+'"/><path d="M38 34 L47 47 L38 52 L30 46 Z" fill="#fff" opacity=".9"/>';
+  else if(m==="stars"){for(var i=0;i<42;i++){shapes+='<circle cx="'+(Math.random()*100).toFixed(1)+'" cy="'+(Math.random()*82).toFixed(1)+'" r="'+(Math.random()*1.1+.4).toFixed(2)+'" fill="#fff" opacity="'+(Math.random()*.7+.3).toFixed(2)+'"/>';}shapes+='<path d="M0 100 L0 86 Q50 72 100 88 L100 100 Z" fill="#000" opacity=".35"/>';}
+  else if(m==="moon")shapes='<circle cx="68" cy="30" r="15" fill="#f4e3ac"/><circle cx="61" cy="25" r="13" fill="'+w.c[1]+'"/><path d="M0 100 L0 84 Q50 70 100 86 L100 100 Z" fill="#000" opacity=".3"/><circle cx="30" cy="80" r="4.5" fill="#14142a"/><path d="M25 88 q5-6 10 0 l1 6 h-12 Z" fill="#14142a"/>';
+  else if(m==="lines"){for(var j=0;j<9;j++){shapes+='<rect x="'+(4+j*11)+'" y="0" width="4.5" height="100" rx="2" fill="'+w.c[2]+'" opacity="'+(0.35+ (j%3)*0.22)+'"/>';}shapes+='<ellipse cx="50" cy="100" rx="62" ry="16" fill="'+w.c[2]+'" opacity=".5"/>';}
+  else if(m==="waves")shapes='<path d="M0 30 Q25 18 50 30 T100 30 V100 H0 Z" fill="#fff" opacity=".22"/><path d="M0 50 Q25 38 50 50 T100 50 V100 H0 Z" fill="'+w.c[1]+'" opacity=".55"/><path d="M0 72 Q25 60 50 72 T100 72 V100 H0 Z" fill="'+w.c[2]+'" opacity=".75"/>';
+  else if(m==="petals"){for(var k=0;k<26;k++){var x=Math.random()*100,y=Math.random()*100,r=Math.random()*3+1.6;shapes+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+r.toFixed(1)+'" ry="'+(r*.62).toFixed(1)+'" fill="#fff" opacity="'+(Math.random()*.55+.35).toFixed(2)+'" transform="rotate('+(Math.random()*70-35).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';}}
+  else if(m==="blocks")shapes='<circle cx="72" cy="30" r="20" fill="'+w.c[1]+'"/><rect x="-8" y="58" width="72" height="50" rx="6" fill="'+w.c[2]+'" opacity=".8"/><rect x="56" y="72" width="52" height="36" rx="6" fill="#fff" opacity=".35"/>';
+  else if(m==="enso")shapes='<circle cx="50" cy="44" r="24" fill="none" stroke="'+w.c[2]+'" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="132 20" transform="rotate(-38 50 44)"/><circle cx="50" cy="82" r="2.4" fill="'+w.c[2]+'"/>';
+  else shapes='<circle cx="50" cy="40" r="21" fill="'+w.c[2]+'" opacity=".75"/><circle cx="50" cy="40" r="30" fill="none" stroke="'+w.c[2]+'" stroke-width="1" opacity=".5"/><rect x="18" y="80" width="64" height="1.6" fill="'+w.c[2]+'" opacity=".6"/>';
+  return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+w.c[0]+'"/><stop offset=".55" stop-color="'+w.c[1]+'"/><stop offset="1" stop-color="'+w.c[2]+'"/></linearGradient></defs><rect width="100" height="100" fill="url(#'+id+')"/>'+shapes+'</svg>';
+}
+
+/* ================= 壁紙層 ================= */
+var curCat="全部",favOnly=false,query="",previewId=null;
+function renderCats(){
+  $("catChips").innerHTML=CATS.map(function(c){return '<button class="chip'+(c===curCat&&!favOnly?" on":"")+'" data-cat="'+c+'">'+c+'</button>';}).join("");
+  Array.prototype.forEach.call($("catChips").children,function(b){
+    b.onclick=function(){curCat=b.dataset.cat;favOnly=false;syncNav();renderGrid();};
+  });
+}
+function filtered(){
+  return WALLPAPERS.filter(function(w){
+    if(favOnly&&state.favs.indexOf(w.id)<0)return false;
+    if(!favOnly&&curCat!=="全部"&&w.cat!==curCat)return false;
+    if(query&&(w.name+w.cat).indexOf(query)<0)return false;
+    return true;
+  });
+}
+function renderGrid(){
+  renderCats();
+  var list=filtered();
+  $("gridTitle").textContent=favOnly?"我的收藏":(curCat==="全部"?"全部壁紙":curCat);
+  $("gridCount").textContent=list.length+" 張";
+  $("wallEmpty").classList.toggle("hidden",list.length>0);
+  $("wallGrid").innerHTML=list.map(function(w){
+    var fav=state.favs.indexOf(w.id)>=0;
+    return '<div class="tile"><div class="tile-art" data-open="'+w.id+'" role="button" tabindex="0" aria-label="'+esc(w.name)+'">'+artSVG(w)+
+      '<button class="fav'+(fav?" on":"")+'" data-fav="'+w.id+'" aria-label="收藏'+esc(w.name)+'">'+(fav?"♥":"♡")+'</button></div>'+
+      '<div class="tile-meta"><b>'+esc(w.name)+'</b><span>'+w.cat+'</span></div></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(el){
+    el.onclick=function(e){if(e.target.closest("[data-fav]"))return;openPreview(el.dataset.open);};
+    el.onkeydown=function(e){if(e.key==="Enter")openPreview(el.dataset.open);};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"),function(b){
+    b.onclick=function(e){e.stopPropagation();toggleFav(b.dataset.fav);};
+  });
+}
+function toggleFav(id){
+  var i=state.favs.indexOf(id);
+  if(i>=0){state.favs.splice(i,1);toast("已取消收藏");}
+  else{state.favs.push(id);toast("已加入收藏 ♡");}
+  save();renderGrid();syncPreviewFav();
+}
+function syncNav(){
+  $("navHome").classList.toggle("on",!favOnly);
+  $("navFav").classList.toggle("on",favOnly);
+  $("favToggle").classList.toggle("on",favOnly);
+  $("favToggle").textContent=favOnly?"♥":"♡";
+}
+function openPreview(id){
+  var w=WALLPAPERS.filter(function(x){return x.id===id;})[0];if(!w)return;
+  previewId=id;
+  $("previewArt").innerHTML=artSVG(w);
+  $("previewName").textContent=w.name;
+  $("previewCat").textContent=w.cat+" · 1080 × 1920";
+  syncPreviewFav();
+  $("previewOverlay").classList.remove("hidden");
+}
+function syncPreviewFav(){
+  if(!previewId)return;
+  $("previewFav").textContent=state.favs.indexOf(previewId)>=0?"♥ 已收藏":"♡ 收藏";
+}
+function closePreview(){$("previewOverlay").classList.add("hidden");previewId=null;}
+$("previewClose").onclick=closePreview;
+$("previewOverlay").addEventListener("click",function(e){if(e.target===this)closePreview();});
+$("previewFav").onclick=function(){if(previewId)toggleFav(previewId);};
+$("downloadBtn").onclick=function(){
+  var w=WALLPAPERS.filter(function(x){return x.id===previewId;})[0];if(!w)return;
+  var cv=document.createElement("canvas");cv.width=1080;cv.height=1920;
+  var ctx=cv.getContext("2d");
+  var g=ctx.createLinearGradient(0,0,0,1920);
+  g.addColorStop(0,w.c[0]);g.addColorStop(.55,w.c[1]);g.addColorStop(1,w.c[2]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  ctx.beginPath();ctx.arc(540,760,190,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=w.c[2];ctx.globalAlpha=.55;
+  ctx.beginPath();ctx.moveTo(0,1560);ctx.quadraticCurveTo(270,1400,540,1540);ctx.quadraticCurveTo(810,1680,1080,1520);ctx.lineTo(1080,1920);ctx.lineTo(0,1920);ctx.fill();
+  ctx.globalAlpha=1;
+  var a=document.createElement("a");
+  a.download="kabe-"+w.id+".png";a.href=cv.toDataURL("image/png");a.click();
+  toast("壁紙下載好了，去設定桌布吧");
+};
+$("searchToggle").onclick=function(){
+  var row=$("searchRow");row.classList.toggle("hidden");
+  if(!row.classList.contains("hidden"))$("searchInput").focus();
+};
+$("searchInput").addEventListener("input",function(){query=this.value.trim();renderGrid();});
+$("favToggle").onclick=function(){favOnly=!favOnly;syncNav();renderGrid();};
+$("navHome").onclick=function(){favOnly=false;curCat="全部";syncNav();renderGrid();window.scrollTo({top:0,behavior:"smooth"});};
+$("navFav").onclick=function(){favOnly=true;syncNav();renderGrid();window.scrollTo({top:0,behavior:"smooth"});};
+$("navShuffle").onclick=function(){openPreview(WALLPAPERS[Math.floor(Math.random()*WALLPAPERS.length)].id);};
+var heroW=WALLPAPERS[Math.floor(Date.now()/86400000)%WALLPAPERS.length];
+$("heroArt").innerHTML=artSVG(heroW);
+$("heroName").textContent=heroW.name;
+$("heroTile").onclick=function(){openPreview(heroW.id);};
+
+/* ================= 秘密入口 ================= */
+var tapCount=0,tapTimer=null,pressTimer=null,entered=false;
+var logo=$("logoBtn");
+logo.addEventListener("click",function(){
+  tapCount++;
+  clearTimeout(tapTimer);
+  tapTimer=setTimeout(function(){tapCount=0;},2600);
+  if(tapCount>=5){tapCount=0;enterCouple();}
+});
+logo.addEventListener("pointerdown",function(){
+  clearTimeout(pressTimer);
+  pressTimer=setTimeout(function(){enterCouple();},750);
+});
+["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+  logo.addEventListener(ev,function(){clearTimeout(pressTimer);});
+});
+logo.addEventListener("contextmenu",function(e){e.preventDefault();});
+function enterCouple(){
+  if(entered)return;entered=true;
+  $("wallApp").classList.add("hidden");
+  $("coupleApp").classList.remove("hidden");
+  window.scrollTo(0,0);
+  renderCouple();pullSync(false);setTimeout(maybeMemoir,900);
+  toast(state.nameA?"歡迎回來，"+nameA()+" ♥ "+nameB():"歡迎來到二人の部屋，先設定你們是誰");
+}
+function exitCouple(){
+  entered=false;
+  $("coupleApp").classList.add("hidden");
+  $("wallApp").classList.remove("hidden");
+  window.scrollTo(0,0);renderGrid();
+}
+$("hideBtn").onclick=exitCouple;
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if(previewId)closePreview();else if(entered)exitCouple();}
+});
+
+/* ================= 情侶專區 ================= */
+function renderCouple(){
+  $("nameA").value=state.nameA;$("nameB").value=state.nameB;$("startDate").value=state.startDate;
+  renderHero();renderQuestion();renderMoods();renderCounters();renderPhotos();renderTurn();renderMeSeg();renderNotes();renderTimeline();if($('roomInput'))$('roomInput').value=state.roomCode||'';setSyncStatus(roomStatusText());
+}
+function renderHero(){
+  $("heroNames").innerHTML=esc(nameA())+' <span class="heart">♥</span> '+esc(nameB());
+  if(!state.startDate){
+    $("daysCount").textContent="—";
+    $("heroSub").textContent="先在下面設定你們的名字和在一起的那天，天數和紀念日倒數會自動算好。";
+    return;
+  }
+  var start=parseDate(state.startDate),today=parseDate(todayStr());
+  var days=Math.floor((today-start)/86400000)+1;
+  $("daysCount").textContent=days>0?days:"—";
+  if(days<=0){$("heroSub").textContent="在一起的日子還沒到，先期待一下。";return;}
+  var next=null,label="";
+  var hundred=Math.ceil((days+1)/100)*100;
+  var dH=new Date(start.getTime()+(hundred-1)*86400000);
+  next=dH;label=hundred+" 天紀念日";
+  var anniv=new Date(start);anniv.setFullYear(today.getFullYear());
+  if(anniv<=today)anniv.setFullYear(today.getFullYear()+1);
+  if(anniv<next){next=anniv;label=(anniv.getFullYear()-start.getFullYear())+" 週年紀念日";}
+  var left=Math.round((next-today)/86400000);
+  $("heroSub").innerHTML="從 "+esc(state.startDate)+" 開始，已經一起走了 "+days+" 天。<br>下一個紀念日：<b>"+label+"</b>（"+todayStr(next)+"），還有 <b>"+left+"</b> 天。";
+}
+$("saveSetup").onclick=function(){
+  state.nameA=$("nameA").value.trim();state.nameB=$("nameB").value.trim();state.startDate=$("startDate").value;
+  if(!state.nameA||!state.nameB){toast("兩個名字都要填喔");return;}
+  save();renderCouple();sheetPost({action:"saveSetup",nameA:state.nameA,nameB:state.nameB,startDate:state.startDate});
+  toast("儲存好了，"+nameA()+" ♥ "+nameB());
+  document.getElementById("m-question").scrollIntoView({behavior:"smooth"});
+};
+
+/* 每日一問 */
+var qOffset=0;
+function currentQ(){
+  var idx=(Math.floor(Date.now()/86400000)+qOffset)%QUESTIONS.length;
+  return QUESTIONS[(idx+QUESTIONS.length)%QUESTIONS.length];
+}
+function renderQuestion(){
+  var t=todayStr();
+  $("qDateLabel").textContent=t+" · 每天一題，兩個人各自回答，寫完再一起看。";
+  $("dailyQ").textContent=currentQ();
+  $("labelAnsA").textContent=nameA()+" 的回答";
+  $("labelAnsB").textContent=nameB()+" 的回答";
+  var saved=state.answers[t];
+  if(saved&&qOffset===0){
+    $("ansA").value=saved.a||"";$("ansB").value=saved.b||"";
+    showAnswerSaved(saved);
+  }else{
+    $("answerSaved").classList.add("hidden");
+  }
+}
+function showAnswerSaved(saved){
+  var el=$("answerSaved");
+  el.innerHTML="<b>今天回答過了 ✓</b><br>"+esc(nameA())+"："+esc(saved.a||"（還沒寫）")+"<br>"+esc(nameB())+"："+esc(saved.b||"（還沒寫）");
+  el.classList.remove("hidden");
+}
+$("saveAnswer").onclick=function(){
+  var t=todayStr();
+  state.answers[t]={q:currentQ(),a:$("ansA").value.trim(),b:$("ansB").value.trim()};
+  save();showAnswerSaved(state.answers[t]);sheetPost({action:"saveAnswer",date:t,q:state.answers[t].q,ansA:state.answers[t].a,ansB:state.answers[t].b});
+  toast("今天的回答存好了");
+};
+$("anotherQ").onclick=function(){
+  qOffset++;$("ansA").value="";$("ansB").value="";renderQuestion();
+};
+
+/* 抽籤共用 */
+function drawInto(stageId,items,render){
+  var stage=$(stageId);stage.classList.add("spinning");
+  var n=0;
+  var iv=setInterval(function(){
+    stage.innerHTML=render(items[Math.floor(Math.random()*items.length)]);
+    if(++n>11){clearInterval(iv);stage.classList.remove("spinning");
+      stage.innerHTML=render(items[Math.floor(Math.random()*items.length)]);}
+  },75);
+}
+$("drawDate").onclick=function(){
+  drawInto("dateStage",DATE_IDEAS,function(d){
+    return '<div><div class="result">'+esc(d.t)+'</div><div class="tags">'+d.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div></div>';
+  });
+};
+
+/* 情話 */
+var noteTone="soft";
+Array.prototype.forEach.call($("noteTone").children,function(b){
+  b.onclick=function(){
+    noteTone=b.dataset.tone;
+    Array.prototype.forEach.call($("noteTone").children,function(x){x.classList.toggle("on",x===b);});
+  };
+});
+$("genNote").onclick=function(){
+  var list=NOTES[noteTone];
+  var txt=list[Math.floor(Math.random()*list.length)].replace("{B}",nameB());
+  $("noteText").textContent=txt;
+};
+$("copyNote").onclick=function(){
+  var txt=$("noteText").textContent;
+  function done(){toast("複製好了，傳給他吧");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){toast("複製失敗，長按文字手動複製");}
+    ta.remove();
+  }
+};
+
+/* 心情 */
+function renderMoods(){
+  $("moodNameA").textContent=nameA()+" 今天";
+  $("moodNameB").textContent=nameB()+" 今天";
+  var t=todayStr(),today=state.moods[t]||{};
+  Array.prototype.forEach.call(document.querySelectorAll(".moods"),function(box){
+    var who=box.dataset.who;
+    box.innerHTML=MOODS.map(function(m){
+      return '<button class="mood'+(today[who]===m[1]?" on":"")+'" data-mood="'+m[1]+'"><i>'+m[0]+'</i>'+m[1]+'</button>';
+    }).join("");
+    Array.prototype.forEach.call(box.children,function(b){
+      b.onclick=function(){
+        if(!state.moods[t])state.moods[t]={};
+        state.moods[t][who]=b.dataset.mood;
+        save();renderMoods();sheetPost({action:"setMood",date:t,who:who,mood:b.dataset.mood});
+        toast((who==="a"?nameA():nameB())+" 今天："+b.dataset.mood);
+      };
+    });
+  });
+  var sum=$("moodSummary");
+  if(today.a&&today.b){
+    var hint=(today.a==="想抱抱"||today.b==="想抱抱")?"有人想抱抱，現在就去抱。":
+      (today.a==="好累"||today.b==="好累")?"有人累了，今晚早點休息，互相照顧。":
+      (today.a==="有點煩"||today.b==="有點煩")?"有人有點煩，先聽他說，不用急著給建議。":"兩個人狀態都不錯，今天適合一起做點開心的事。";
+    sum.innerHTML="<b>今天的你們</b><br>"+esc(nameA())+"："+esc(today.a)+" · "+esc(nameB())+"："+esc(today.b)+"<br>"+hint;
+    sum.classList.remove("hidden");
+  }else sum.classList.add("hidden");
+  var dates=Object.keys(state.moods).sort().reverse().slice(0,7);
+  $("moodHistory").innerHTML=dates.map(function(d){
+    var m=state.moods[d];
+    return "<div><time>"+d+"</time><span>"+esc(nameA())+"："+esc(m.a||"—")+"</span><span>"+esc(nameB())+"："+esc(m.b||"—")+"</span></div>";
+  }).join("");
+}
+
+/* 計數器 */
+function todayCounts(){
+  var t=todayStr();
+  if(!state.byDate[t])state.byDate[t]={kiss:0,hug:0};
+  return state.byDate[t];
+}
+function renderCounters(){
+  var tc=todayCounts();
+  $("kissTotal").textContent=state.kiss;$("hugTotal").textContent=state.hug;
+  $("kissToday").textContent="今天 "+tc.kiss+" 次";
+  $("hugToday").textContent="今天 "+tc.hug+" 次";
+}
+function bump(kind,delta,boxId,symbol){
+  var tc=todayCounts();
+  if(delta<0&&(state[kind]<=0))return;
+  state[kind]=Math.max(0,state[kind]+delta);
+  tc[kind]=Math.max(0,tc[kind]+delta);
+  save();renderCounters();sheetPost({action:"bump",kind:kind,delta:delta,date:todayStr()});
+  if(delta>0&&boxId){
+    var s=document.createElement("span");s.className="float-heart";s.textContent=symbol;
+    $(boxId).appendChild(s);setTimeout(function(){s.remove();},1050);
+  }
+}
+$("addKiss").onclick=function(){bump("kiss",1,"kissBox","💋");};
+$("addHug").onclick=function(){bump("hug",1,"hugBox","🫂");};
+$("undoKiss").onclick=function(){bump("kiss",-1);};
+$("undoHug").onclick=function(){bump("hug",-1);};
+
+/* 照片相簿：壓縮長邊 1600px 上傳 Drive，縮圖 480px 快速顯示 */
+function compressImage(file,max,q){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1,max/Math.max(img.width,img.height));
+      var cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      URL.revokeObjectURL(url);resolve(cv.toDataURL("image/jpeg",q));
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("bad image"));};
+    img.src=url;
+  });
+}
+$("pickPhoto").onclick=function(){$("photoInput").click();};
+$("photoInput").addEventListener("change",function(){
+  var files=Array.prototype.slice.call(this.files||[]);this.value="";
+  if(!files.length)return;
+  var caption=$("photoCaption").value.trim()||"我們的回憶";
+  var date=($("photoDate")&&$("photoDate").value)||todayStr();
+  var done=0;
+  $("photoStatus").textContent="處理 "+files.length+" 張照片中…（壓縮長邊 1600px）";
+  files.forEach(function(file,i){
+    Promise.all([compressImage(file,1600,0.85),compressImage(file,480,0.75)]).then(function(out){
+      var full=out[0],thumb=out[1];
+      var photo={id:Date.now()+"-"+i+"-"+Math.random().toString(36).slice(2,6),src:thumb,thumb:thumb,url:"",caption:caption,date:date,from:state.me,fromName:state.me==="a"?nameA():nameB(),createdAt:new Date().toISOString(),pending:!!syncReady()};
+      state.photos.unshift(photo);save();renderPhotos();renderTimeline();
+      if(syncReady()){
+        sheetPost({action:"uploadPhoto",photo:{id:photo.id,caption:caption,date:date,from:photo.from,fromName:photo.fromName,createdAt:photo.createdAt,fileName:photo.id+".jpg",dataBase64:full.split(",")[1]}}).then(function(ok){
+          photo.pending=false;save();renderPhotos();
+          $("photoStatus").textContent=ok?"已上傳到雲端相簿，他那邊會跳提示、重新整理就看得到。":"上傳沒成功，先存在這支手機，檢查網路再試。";
+          if(ok)toast("照片上傳好了");
+        });
+      }
+      if(++done===files.length){$("photoCaption").value="";if(!syncReady())$("photoStatus").textContent="已存這支手機（後台未接上，還沒同步）。";toast("回憶存好了");}
+    }).catch(function(){toast("有一張照片讀不了，換一張試試");});
+  });
+});
+function renderPhotos(){
+  if($("photoDate")&&!$("photoDate").value)$("photoDate").value=todayStr();
+  state.photos.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))||String(b.createdAt||"").localeCompare(String(a.createdAt||""));});
+  $("photoEmpty").classList.toggle("hidden",state.photos.length>0);
+  $("photoGrid").innerHTML=state.photos.map(function(p){
+    var img='<img src="'+esc(p.thumb||p.src)+'" alt="'+esc(p.caption)+'" loading="lazy" decoding="async">';
+    if(p.url)img='<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+img+'</a>';
+    return '<figure class="photo">'+img+'<figcaption>'+esc(p.caption)+(p.pending?' <span class="pending">上傳中…</span>':'')+'<time>'+esc(p.date)+(p.fromName?' · '+esc(p.fromName):'')+'</time></figcaption><button class="del" data-del="'+esc(p.id)+'">刪除這張</button></figure>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){
+    b.onclick=function(){
+      state.photos=state.photos.filter(function(p){return String(p.id)!==b.dataset.del;});
+      save();renderPhotos();renderTimeline();toast("刪除了（雲端原圖請到 Drive 刪）");
+    };
+  });
+}
+
+/* 今晚 */
+var tonightLevel="warm";
+Array.prototype.forEach.call($("tonightLevel").children,function(b){
+  b.onclick=function(){
+    tonightLevel=b.dataset.level;
+    Array.prototype.forEach.call($("tonightLevel").children,function(x){x.classList.toggle("on",x===b);});
+  };
+});
+$("drawTonight").onclick=function(){
+  drawInto("tonightStage",TONIGHT[tonightLevel],function(s){
+    return '<div><div class="result">'+esc(s)+'</div></div>';
+  });
+};
+
+/* 小遊戲 */
+var turn=0;
+function renderTurn(){
+  $("turnLabel").innerHTML="輪到 <b>"+esc(turn===0?nameA():nameB())+"</b>，選一個";
+}
+$("drawTruth").onclick=function(){
+  drawInto("gameStage",TRUTH,function(s){return '<div><div class="result">'+esc(s)+'</div><div class="tags"><span class="tag">真心話</span></div></div>';});
+};
+$("drawDare").onclick=function(){
+  drawInto("gameStage",DARE,function(s){return '<div><div class="result">'+esc(s)+'</div><div class="tags"><span class="tag">大冒險</span></div></div>';});
+};
+$("nextTurn").onclick=function(){turn=1-turn;renderTurn();toast("換 "+(turn===0?nameA():nameB()));};
+
+/* 清除 */
+var resetArmed=false,resetTimer=null;
+$("resetAll").onclick=function(){
+  if(!resetArmed){
+    resetArmed=true;
+    this.textContent="真的要清除嗎？名字、天數、回答、計數和照片都會不見。再點一次確定";
+    var btn=this;
+    resetTimer=setTimeout(function(){resetArmed=false;btn.textContent="清除這支手機上的全部紀錄";},4000);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;
+  this.textContent="清除這支手機上的全部紀錄";
+  try{localStorage.removeItem(KEY);}catch(e){}
+  state=load();qOffset=0;turn=0;
+  renderCouple();renderGrid();toast("全部清除了，回到最初");
+};
+
+
+/* ================= 試算表同步（房間代碼） =================
+   部署 Code.gs 後把 /exec 網址貼到 APPS_SCRIPT_URL，兩支手機用同一組房間代碼即同步。
+   未填網址時維持本機模式，畫面會明說尚未同步，不假裝同步。 */
+var APPS_SCRIPT_URL=""; /* ← 部署後填入 */
+function syncReady(){return !!APPS_SCRIPT_URL && !!state.roomCode;}
+function setSyncStatus(msg){var el=$("syncStatus");if(el)el.innerHTML=msg;}
+function roomStatusText(){
+  if(!state.roomCode)return "尚未同步：先建立房間，或輸入對方給你的代碼加入。";
+  if(!APPS_SCRIPT_URL)return "房間代碼 <span class='room-code'>"+esc(state.roomCode)+"</span> 已記住；後台還沒接上，目前只存在這支手機。";
+  return "已連上房間 <span class='room-code'>"+esc(state.roomCode)+"</span>，你是 <b>"+esc(state.me==="a"?nameA():nameB())+"</b>。他在那邊寫的，這邊每 20 秒自動檢查並跳提示。";
+}
+function genRoomCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",out="";
+  for(var i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+function sheetPost(payload){
+  if(!syncReady())return Promise.resolve(false);
+  payload.roomCode=state.roomCode;payload.me=state.me;
+  return fetch(APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(function(){return true;}).catch(function(){return false;});
+}
+function sheetGet(){
+  return new Promise(function(resolve){
+    if(!syncReady()){resolve(null);return;}
+    var cb="kabeCb"+Date.now();
+    var sc=document.createElement("script");
+    var done=false;
+    window[cb]=function(data){done=true;cleanup();resolve(data);};
+    function cleanup(){try{delete window[cb];}catch(e){}sc.remove();}
+    sc.onerror=function(){if(!done){cleanup();resolve(null);}};
+    setTimeout(function(){if(!done){cleanup();resolve(null);}},8000);
+    sc.src=APPS_SCRIPT_URL+"?action=getRoom&room="+encodeURIComponent(state.roomCode)+"&callback="+cb+"&t="+Date.now();
+    document.head.appendChild(sc);
+  });
+}
+function applyRemote(r){
+  if(!r||!r.ok)return false;
+  if(r.nameA)state.nameA=r.nameA;
+  if(r.nameB)state.nameB=r.nameB;
+  if(r.startDate)state.startDate=r.startDate;
+  if(typeof r.kiss==="number")state.kiss=Math.max(state.kiss,r.kiss);
+  if(typeof r.hug==="number")state.hug=Math.max(state.hug,r.hug);
+  (r.daily||[]).forEach(function(d){
+    if(!state.answers[d.date])state.answers[d.date]={q:d.q||"",a:"",b:""};
+    if(d.ansA)state.answers[d.date].a=d.ansA;
+    if(d.ansB)state.answers[d.date].b=d.ansB;
+    if(d.q)state.answers[d.date].q=d.q;
+    if(!state.moods[d.date])state.moods[d.date]={};
+    if(d.moodA)state.moods[d.date].a=d.moodA;
+    if(d.moodB)state.moods[d.date].b=d.moodB;
+  });
+  (r.daily||[]).forEach(function(d){if(d.kiss||d.hug){if(!state.byDate[d.date])state.byDate[d.date]={kiss:0,hug:0};state.byDate[d.date].kiss=Math.max(state.byDate[d.date].kiss||0,+d.kiss||0);state.byDate[d.date].hug=Math.max(state.byDate[d.date].hug||0,+d.hug||0);}});
+  if(Array.isArray(r.records)){var seenR={};state.records.forEach(function(x){seenR[x.id]=1;});r.records.forEach(function(x){if(!seenR[x.id])state.records.push(x);});}
+  if(Array.isArray(r.notes)){
+    var seen={};state.notes.forEach(function(n){seen[n.id]=1;});
+    r.notes.forEach(function(n){if(!seen[n.id])state.notes.push(n);});
+    state.notes.sort(function(x,y){return String(y.createdAt).localeCompare(String(x.createdAt));});
+  }
+  if(Array.isArray(r.photos)){
+    var seenP={};state.photos.forEach(function(p){seenP[p.id]=p;});
+    r.photos.forEach(function(p){
+      if(seenP[p.id]){seenP[p.id].url=p.url||seenP[p.id].url;seenP[p.id].thumb=p.thumb||seenP[p.id].thumb;seenP[p.id].src=p.thumb||seenP[p.id].src;seenP[p.id].pending=false;}
+      else state.photos.push({id:String(p.id),src:p.thumb||p.url,thumb:p.thumb||p.url,url:p.url||"",caption:p.caption||"我們的回憶",date:String(p.date||"").slice(0,10),from:p.from,fromName:p.fromName,createdAt:String(p.createdAt||"")});
+    });
+  }
+  save();renderCouple();renderNotes();renderTimeline();
+  return true;
+}
+
+/* ===== 雙向新訊息提示：每 20 秒輪詢試算表，對方寫入就跳提示 ===== */
+var pollTimer=null,pollBaseline=false,popQueue=[],popShowing=false;
+function partnerName(){return state.me==="a"?nameB():nameA();}
+function showNewPop(title,body,target){
+  popQueue.push({title:title,body:body,target:target});
+  if(popShowing)return;
+  popShowing=true;
+  (function next(){
+    var item=popQueue.shift();
+    if(!item){popShowing=false;return;}
+    $("newPopTitle").textContent=item.title;
+    $("newPopBody").textContent=item.body||"點一下去看";
+    var el=$("newPop");el.classList.add("show");
+    el.onclick=function(){el.classList.remove("show");var t=$(item.target);if(t)t.scrollIntoView({behavior:"smooth"});setTimeout(next,350);};
+    setTimeout(function(){el.classList.remove("show");setTimeout(next,400);},6000);
+  })();
+}
+function detectPartnerNews(r){
+  if(!r||!r.ok)return;
+  var other=state.me==="a"?"b":"a",who=partnerName();
+  if(!pollBaseline){pollBaseline=true;return;} /* 第一次只建立基準，不跳舊訊息 */
+  var noteIds={},recIds={},photoIds={};
+  state.notes.forEach(function(n){noteIds[n.id]=1;});
+  state.records.forEach(function(n){recIds[n.id]=1;});
+  state.photos.forEach(function(n){photoIds[n.id]=1;});
+  (r.notes||[]).filter(function(n){return !noteIds[n.id]&&n.from&&n.from!==state.me;})
+    .forEach(function(n){showNewPop(who+" 剛剛寫了小紙條",n.text,"m-notes");});
+  (r.records||[]).filter(function(n){return !recIds[n.id]&&n.from&&n.from!==state.me;})
+    .forEach(function(n){showNewPop(who+" 記了一筆（"+String(n.date||"").slice(0,10)+"）",n.title||n.text,"m-timeline");});
+  (r.photos||[]).filter(function(n){return !photoIds[n.id]&&n.from&&n.from!==state.me;})
+    .forEach(function(n){showNewPop(who+" 上傳了新照片",n.caption||"去相簿看","m-photo");});
+  (r.daily||[]).forEach(function(d){
+    var localA=(state.answers[d.date]||{}),localM=(state.moods[d.date]||{});
+    var ans=other==="a"?d.ansA:d.ansB,mood=other==="a"?d.moodA:d.moodB;
+    if(ans&&ans!==(other==="a"?localA.a:localA.b))showNewPop(who+" 回答了每日一問",ans,"m-question");
+    if(mood&&mood!==(other==="a"?localM.a:localM.b))showNewPop(who+" 更新了心情",mood,"m-mood");
+  });
+  if(typeof r.kiss==="number"&&r.kiss>state.kiss)showNewPop(who+" 親了你一下","親親累積 "+r.kiss+" 次","m-counter");
+  if(typeof r.hug==="number"&&r.hug>state.hug)showNewPop(who+" 抱了你一下","抱抱累積 "+r.hug+" 次","m-counter");
+}
+function pollOnce(){
+  if(!syncReady()||document.hidden)return;
+  sheetGet().then(function(r){if(r&&r.ok){detectPartnerNews(r);applyRemote(r);}});
+}
+function startPolling(){
+  if(pollTimer||!APPS_SCRIPT_URL)return;
+  pollTimer=setInterval(pollOnce,20000);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)pollOnce();});
+function pullSync(showToast){
+  if(!state.roomCode){setSyncStatus(roomStatusText());return;}
+  if(!APPS_SCRIPT_URL){setSyncStatus(roomStatusText());if(showToast)toast("後台還沒接上，先存在這支手機");return;}
+  setSyncStatus("同步中…");
+  startPolling();
+  sheetGet().then(function(r){
+    detectPartnerNews(r);
+    if(applyRemote(r)){setSyncStatus(roomStatusText());if(showToast)toast("同步好了，他寫的都在這裡");}
+    else{setSyncStatus("同步沒成功，檢查網路再點「同步最新」。房間代碼："+esc(state.roomCode));if(showToast)toast("同步沒成功，再試一次");}
+  });
+}
+function renderMeSeg(){
+  Array.prototype.forEach.call($("meSeg").children,function(b){
+    b.classList.toggle("on",b.dataset.me===state.me);
+    b.textContent="我是"+(b.dataset.me==="a"?nameA():nameB());
+    b.onclick=function(){state.me=b.dataset.me;save();renderMeSeg();setSyncStatus(roomStatusText());toast("這支手機是 "+(state.me==="a"?nameA():nameB()));};
+  });
+}
+function renderNotes(){
+  var el=$("noteList");if(!el)return;
+  el.innerHTML=state.notes.length?state.notes.slice(0,20).map(function(n){
+    return '<div class="note-item"><b>'+esc(n.fromName||"")+'</b>：'+esc(n.text)+'<time>'+esc(String(n.createdAt||"").slice(0,16).replace("T"," "))+'</time></div>';
+  }).join(""):'<div class="note-item" style="color:var(--muted)">還沒有小紙條，先寫第一張。</div>';
+}
+$("createRoom").onclick=function(){
+  state.roomCode=genRoomCode();$("roomInput").value=state.roomCode;save();
+  sheetPost({action:"saveSetup",nameA:state.nameA,nameB:state.nameB,startDate:state.startDate});
+  setSyncStatus(roomStatusText()+"<br>把代碼傳給他，他輸入同一組加入。");
+  toast("房間建好了，代碼 "+state.roomCode);
+};
+$("joinRoom").onclick=function(){
+  var code=$("roomInput").value.trim().toUpperCase();
+  if(code.length<4){toast("先輸入對方給你的房間代碼");return;}
+  state.roomCode=code;save();pullSync(true);
+};
+$("syncNow").onclick=function(){pullSync(true);};
+$("addNote").onclick=function(){
+  var text=$("noteInput").value.trim();
+  if(!text){toast("先寫一句");return;}
+  var note={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),from:state.me,fromName:state.me==="a"?nameA():nameB(),text:text,createdAt:new Date().toISOString(),date:todayStr()};
+  state.notes.unshift(note);$("noteInput").value="";save();renderNotes();
+  sheetPost({action:"addNote",note:note}).then(function(ok){
+    toast(ok?"貼好了，他那邊會跳提示":"貼好了（這支手機）");
+  });
+};
+
+
+/* ================= 時間軸・回憶錄・存檔 ================= */
+var tlKind="全部";
+var TASKS=["牽手散步 15 分鐘，不看手機","一人說一件今天感謝對方的事","拍一張今天的合照存進回憶","幫對方倒一杯水，說辛苦了","一起聽一首歌，說為什麼選它","抱抱 30 秒，不說話","寫一張小紙條給對方","一起吃一樣甜的，分著吃","對看笑到先笑的人輸","回憶第一次約會，講一個細節","幫對方按摩肩膀 3 分鐘","約好下一個約會去哪，記到時間軸"];
+function allRecords(){
+  var out=[];
+  (state.records||[]).forEach(function(r){out.push({id:r.id,date:r.date,kind:r.kind||"紀錄",title:r.title||"",text:r.text||"",fromName:r.fromName||""});});
+  Object.keys(state.answers||{}).forEach(function(d){var a=state.answers[d];if(a.a||a.b)out.push({id:"ans"+d,date:d,kind:"每日一問",title:a.q||"",text:nameA()+"："+(a.a||"—")+"\n"+nameB()+"："+(a.b||"—")});});
+  Object.keys(state.moods||{}).forEach(function(d){var m=state.moods[d];if(m.a||m.b)out.push({id:"mood"+d,date:d,kind:"心情",title:"",text:nameA()+" "+(m.a||"—")+" · "+nameB()+" "+(m.b||"—")});});
+  (state.notes||[]).forEach(function(n){out.push({id:"note"+n.id,date:n.date||String(n.createdAt||"").slice(0,10),kind:"小紙條",title:"",text:n.text,fromName:n.fromName});});
+  (state.photos||[]).forEach(function(p){out.push({id:"photo"+p.id,date:p.date,kind:"照片",title:p.caption||"",text:"一張合照回憶",fromName:p.fromName||""});});
+  Object.keys(state.byDate||{}).forEach(function(d){var c=state.byDate[d];if(c.kiss||c.hug)out.push({id:"cnt"+d,date:d,kind:"親親抱抱",title:"",text:"親親 "+(c.kiss||0)+" 次 · 抱抱 "+(c.hug||0)+" 次"});});
+  return out.filter(function(r){return r.date;}).sort(function(a,b){return b.date.localeCompare(a.date);});
+}
+function daysAgo(date){return Math.round((parseDate(todayStr())-parseDate(date))/86400000);}
+function whenLabel(date){var n=daysAgo(date);return date+"（"+["日","一","二","三","四","五","六"][parseDate(date).getDay()]+"）· "+(n===0?"今天":n===1?"昨天":n+" 天前");}
+function renderTimeline(){
+  if(!$("timeline"))return;
+  if(!$("recDate").value)$("recDate").value=todayStr();
+  var all=allRecords();
+  var days={};all.forEach(function(r){days[r.date]=1;});
+  var streak=0,d=new Date();if(!days[todayStr()])d.setDate(d.getDate()-1);
+  while(days[todayStr(d)]){streak++;d.setDate(d.getDate()-1);}
+  $("statDays").textContent=Object.keys(days).length;$("statStreak").textContent=streak;$("statTotal").textContent=all.length;
+  var badges=[["🌱","第一筆",all.length>=1],["🔥","連續 3 天",streak>=3],["💯","紀錄 20 筆",all.length>=20],["💋","親親 50",state.kiss>=50],["🫂","抱抱 50",state.hug>=50],["📸","照片 5 張",state.photos.length>=5]];
+  $("badges").innerHTML=badges.map(function(b){return '<div class="badge'+(b[2]?" on":"")+'"><b>'+b[0]+'</b>'+b[1]+(b[2]?" ✓":"")+'</div>';}).join("");
+  var kinds=["全部"].concat(all.map(function(r){return r.kind;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  $("tlFilter").innerHTML=kinds.map(function(k){return '<button class="chip'+(k===tlKind?" on":"")+'" data-tlk="'+esc(k)+'">'+esc(k)+'</button>';}).join("");
+  Array.prototype.forEach.call($("tlFilter").children,function(b){b.onclick=function(){tlKind=b.dataset.tlk;renderTimeline();};});
+  var list=all.filter(function(r){return tlKind==="全部"||r.kind===tlKind;});
+  if(!list.length){$("timeline").innerHTML='<div class="empty">還沒有紀錄。先在上面記第一筆，或去回答每日一問。</div>';return;}
+  var html="",cur="";
+  list.slice(0,120).forEach(function(r){
+    if(r.date!==cur){cur=r.date;html+='<div class="tl-day">'+esc(r.date)+'<span>'+esc(whenLabel(r.date).split("· ")[1]||"")+'</span></div>';}
+    html+='<div class="tl-item"><span class="kind">'+esc(r.kind)+(r.fromName?" · "+esc(r.fromName):"")+'</span>'+(r.title?"<b>"+esc(r.title)+"</b><br>":"")+esc(r.text).replace(/\n/g,"<br>")+'</div>';
+  });
+  $("timeline").innerHTML=html;
+}
+$("addRecord").onclick=function(){
+  var title=$("recTitle").value.trim(),text=$("recText").value.trim(),date=$("recDate").value||todayStr();
+  if(!title&&!text){toast("先寫標題或內容");return;}
+  var rec={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),date:date,kind:$("recKind").value,title:title,text:text,from:state.me,fromName:state.me==="a"?nameA():nameB(),createdAt:new Date().toISOString()};
+  state.records.unshift(rec);$("recTitle").value="";$("recText").value="";save();renderTimeline();
+  sheetPost({action:"addRecord",record:rec,date:date}).then(function(ok){toast(ok?"記好了，他同步就看得到":"記好了（這支手機）");});
+};
+function pickMemoir(){
+  var all=allRecords().filter(function(r){return daysAgo(r.date)>0;});
+  if(!all.length)return null;
+  var t=todayStr(),md=t.slice(5);
+  var tiers=[
+    {label:"ON THIS DAY · 去年的今天",list:all.filter(function(r){return r.date.slice(5)===md;})},
+    {label:"100 DAYS AGO · 100 天前",list:all.filter(function(r){return daysAgo(r.date)===100;})},
+    {label:"30 DAYS AGO · 一個月前",list:all.filter(function(r){return daysAgo(r.date)===30;})},
+    {label:"MEMOIR · 隨機回憶",list:all.filter(function(r){return daysAgo(r.date)>=7;})},
+    {label:"MEMOIR · 回憶錄",list:all}
+  ];
+  for(var i=0;i<tiers.length;i++)if(tiers[i].list.length)return{label:tiers[i].label,rec:tiers[i].list[Math.floor(Math.random()*tiers[i].list.length)]};
+  return null;
+}
+function showMemoir(force){
+  var m=pickMemoir();
+  if(!m){if(force)toast("還沒有以前的紀錄，先記幾筆，之後就會跳回憶");return false;}
+  $("memoirLabel").textContent=m.label;
+  $("memoirTitle").textContent=m.rec.title||m.rec.kind;
+  $("memoirWhen").textContent=whenLabel(m.rec.date)+(m.rec.fromName?" · "+m.rec.fromName:"");
+  $("memoirBody").innerHTML=esc(m.rec.text||"").replace(/\n/g,"<br>");
+  $("memoirOverlay").classList.remove("hidden");
+  state.lastMemoir=todayStr();state.memoirSeen=(state.memoirSeen||0)+1;save();
+  return true;
+}
+function maybeMemoir(){
+  if(state.lastMemoir===todayStr())return; /* 一天最多跳一次，不吵人 */
+  var all=allRecords().filter(function(r){return daysAgo(r.date)>0;});
+  if(!all.length)return;
+  var special=all.some(function(r){return r.date.slice(5)===todayStr().slice(5)||daysAgo(r.date)===100||daysAgo(r.date)===30;});
+  if(special||Math.random()<0.4)showMemoir(false);
+}
+$("randomMemoir").onclick=function(){showMemoir(true);};
+$("memoirAgain").onclick=function(){showMemoir(true);};
+$("memoirClose").onclick=function(){$("memoirOverlay").classList.add("hidden");};
+$("memoirOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.add("hidden");});
+$("todayTaskBtn").onclick=function(){
+  var t=TASKS[Math.floor(Math.random()*TASKS.length)],el=$("todayTask");
+  el.innerHTML="<b>今日雙人任務</b><br>"+esc(t)+'<div class="btn-row" style="margin-top:10px"><button class="btn rose" id="taskDoneBtn">完成了，記到時間軸</button></div>';
+  el.classList.remove("hidden");
+  $("taskDoneBtn").onclick=function(){
+    var rec={id:Date.now()+"-task",date:todayStr(),kind:"雙人任務",title:t,text:"完成了 ✓",from:state.me,fromName:state.me==="a"?nameA():nameB(),createdAt:new Date().toISOString()};
+    state.records.unshift(rec);save();renderTimeline();sheetPost({action:"addRecord",record:rec,date:rec.date});
+    el.innerHTML="<b>任務完成 ✓</b> 已記到 "+todayStr()+" 的時間軸。";toast("完成！記好了");
+  };
+};
+function downloadFile(name,content,type){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+}
+$("exportJson").onclick=function(){
+  var data={app:"KABE 二人の部屋",version:2,exportedAt:new Date().toISOString(),date:todayStr(),state:state};
+  downloadFile("futari-archive-"+todayStr()+".json",JSON.stringify(data,null,2),"application/json");
+  $("archiveInfo").textContent="已匯出 "+todayStr()+" 的存檔（"+allRecords().length+" 筆紀錄）。換手機後用「匯入存檔還原」。";
+  toast("存檔匯出好了");
+};
+$("exportTxt").onclick=function(){
+  var lines=["二人の部屋 · 回憶錄",nameA()+" ♥ "+nameB(),state.startDate?("從 "+state.startDate+" 開始"):"","匯出日期："+todayStr(),""];
+  allRecords().slice().reverse().forEach(function(r){lines.push("【"+r.date+"】"+r.kind+(r.title?"｜"+r.title:""));if(r.text)lines.push(r.text);lines.push("");});
+  downloadFile("futari-memoir-"+todayStr()+".txt",lines.join("\n"),"text/plain;charset=utf-8");
+  toast("回憶錄文字匯出好了");
+};
+$("importBtn").onclick=function(){$("importInput").click();};
+$("importInput").addEventListener("change",function(){
+  var f=this.files&&this.files[0];this.value="";if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var data=JSON.parse(rd.result),incoming=data.state||data;
+      if(!incoming||typeof incoming!=="object")throw new Error("bad");
+      Object.keys(state).forEach(function(k){if(incoming[k]!==undefined)state[k]=incoming[k];});
+      save();renderCouple();renderGrid();
+      $("archiveInfo").textContent="已還原存檔（匯出日期 "+(data.date||"未知")+"），共 "+allRecords().length+" 筆紀錄。";
+      toast("存檔還原好了");
+    }catch(e){toast("這個檔案讀不了，確認是匯出的 JSON 存檔");}
+  };
+  rd.readAsText(f);
+});
+
+/* 初始化 */
+renderGrid();syncNav();
+</script>
+</body>
+</html>
