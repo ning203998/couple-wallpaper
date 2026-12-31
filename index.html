@@ -988,7 +988,7 @@ $("resetAll").onclick=function(){
 /* ================= 試算表同步（房間代碼） =================
    部署 Code.gs 後把 /exec 網址貼到 APPS_SCRIPT_URL，兩支手機用同一組房間代碼即同步。
    未填網址時維持本機模式，畫面會明說尚未同步，不假裝同步。 */
-var APPS_SCRIPT_URL=""; /* ← 部署後填入 */
+var APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4bRoGMF5RE3NRGyTEb6ycGtDUgw7zCLkv61E3bovNR6D_H2cc7miG3qHwr0t4TM4/exec"; /* ← 部署後填入 */
 function syncReady(){return !!APPS_SCRIPT_URL && !!state.roomCode;}
 function setSyncStatus(msg){var el=$("syncStatus");if(el)el.innerHTML=msg;}
 function roomStatusText(){
