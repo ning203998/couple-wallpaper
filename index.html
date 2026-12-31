@@ -206,6 +206,32 @@ body{font-feature-settings:"tnum" 1}
 .stat{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:12px 6px;text-align:center}
 .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
 .stat span{font-size:11px;letter-spacing:.16em;color:var(--muted)}
+
+/* 圓滑有愛：日式工具風保留細線小標籤，形狀與色溫變柔軟 */
+:root{--radius:18px;--bg:#faf6ef;--surface:#fffdf9;--line:#e7dccb;--shu-soft:#fbeae4;--ai-soft:#e8eff1}
+@media(prefers-color-scheme:dark){:root{--bg:#24211d;--surface:#2e2a25;--line:#4a4238}}
+.card{border-radius:20px;padding:20px;box-shadow:0 6px 24px rgba(120,85,60,.06)}
+.hero-card{border-radius:24px;background:linear-gradient(135deg,var(--ai),#4a7186 60%,#8a6a72)}
+.hero{border-radius:20px}.tile-art{border-radius:16px}.modal{border-radius:24px;padding:20px}
+.btn{border-radius:999px;padding:12px 20px}
+.chip,.module-nav a,.tag{border-radius:999px}
+.field input,.field textarea,.field select{border-radius:14px;padding:13px 15px}
+.field textarea{min-height:76px}
+.me-seg button,.seg button,.mood{border-radius:16px}
+.counter,.draw-stage,.note-paper,.saved-note,.empty,.photo,.badge,.stat{border-radius:18px}
+.logo-mark{border-radius:12px}.icon-btn{border-radius:50%}.search-row input{border-radius:999px}
+.toast{border-radius:999px}.new-pop{border-radius:18px}.hide-btn{border-radius:999px}
+.card-head h2{letter-spacing:.02em}
+.ans-wrap{display:flex;flex-direction:column}
+.ans-field{position:relative}
+.ans-field.mine textarea{border-color:var(--shu);background:var(--surface)}
+.ans-field.partner textarea{background:var(--shu-soft);border-style:dashed;color:var(--ink);opacity:1}
+.ans-badge{position:absolute;right:10px;top:-2px;font-size:10px;letter-spacing:.18em;font-weight:900;color:var(--shu)}
+.ans-field.partner .ans-badge{color:var(--muted)}
+.start-guide{background:var(--shu-soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:16px;line-height:1.9;font-size:14px}
+.start-guide b{color:var(--shu)}
+.mood-person.partner .mood{pointer-events:none;opacity:.75}
+.mood-person.partner .mood.on{opacity:1}
 </style>
 </head>
 <body>
@@ -280,6 +306,12 @@ body{font-feature-settings:"tnum" 1}
       <p class="hero-sub" id="heroSub">先在下面設定你們的名字和在一起的那天。</p>
     </section>
 
+    <section class="start-guide" id="startGuide">
+      <b>第一次來，照這樣就好 ♥</b><br>
+      1️⃣ 下面填兩個人的名字和在一起的那天<br>
+      2️⃣ 選「我是誰」，這支手機就知道你是誰<br>
+      3️⃣ 按「建立新房間」，把代碼給對方加入，你們就同步了
+    </section>
     <nav class="module-nav">
       <a href="#m-setup">設定</a><a href="#m-question">每日一問</a><a href="#m-date">約會抽籤</a>
       <a href="#m-note">情話</a><a href="#m-mood">心情</a><a href="#m-counter">親親抱抱</a>
@@ -312,10 +344,12 @@ body{font-feature-settings:"tnum" 1}
       <div class="card-head"><span class="no">02</span><h2>每日一問</h2><span>DAILY</span></div>
       <p class="desc" id="qDateLabel">每天一題，兩個人各自回答，寫完再一起看。</p>
       <div class="big-q" id="dailyQ">—</div>
-      <div class="field"><label id="labelAnsA" for="ansA">我的回答</label><textarea id="ansA" maxlength="300" placeholder="寫下來…"></textarea></div>
-      <div class="field"><label id="labelAnsB" for="ansB">對方的回答</label><textarea id="ansB" maxlength="300" placeholder="換他寫…"></textarea></div>
+      <div class="ans-wrap" id="ansWrap">
+      <div class="field ans-field" id="fieldAnsA"><span class="ans-badge" id="badgeAnsA"></span><label id="labelAnsA" for="ansA">我的回答</label><textarea id="ansA" maxlength="300" placeholder="寫下來…"></textarea></div>
+      <div class="field ans-field" id="fieldAnsB"><span class="ans-badge" id="badgeAnsB"></span><label id="labelAnsB" for="ansB">對方的回答</label><textarea id="ansB" maxlength="300" placeholder="他還沒寫，寫好會出現在這裡 ♥"></textarea></div>
+      </div>
       <div class="btn-row">
-        <button class="btn primary" id="saveAnswer">儲存今天的回答</button>
+        <button class="btn primary" id="saveAnswer">儲存我的回答 ♥</button>
         <button class="btn" id="anotherQ">換一題</button>
       </div>
       <div class="saved-note hidden" id="answerSaved"></div>
@@ -714,7 +748,7 @@ document.addEventListener("keydown",function(e){
 /* ================= 情侶專區 ================= */
 function renderCouple(){
   $("nameA").value=state.nameA;$("nameB").value=state.nameB;$("startDate").value=state.startDate;
-  renderHero();renderQuestion();renderMoods();renderCounters();renderPhotos();renderTurn();renderMeSeg();renderNotes();renderTimeline();if($('roomInput'))$('roomInput').value=state.roomCode||'';setSyncStatus(roomStatusText());
+  renderHero();var sg=$("startGuide");if(sg)sg.classList.toggle("hidden",!!(state.nameA&&state.nameB&&state.roomCode));renderQuestion();renderMoods();renderCounters();renderPhotos();renderTurn();renderMeSeg();renderNotes();renderTimeline();if($('roomInput'))$('roomInput').value=state.roomCode||'';setSyncStatus(roomStatusText());
 }
 function renderHero(){
   $("heroNames").innerHTML=esc(nameA())+' <span class="heart">♥</span> '+esc(nameB());
@@ -751,33 +785,49 @@ function currentQ(){
   var idx=(Math.floor(Date.now()/86400000)+qOffset)%QUESTIONS.length;
   return QUESTIONS[(idx+QUESTIONS.length)%QUESTIONS.length];
 }
+var ansDirty=false;
 function renderQuestion(){
-  var t=todayStr();
-  $("qDateLabel").textContent=t+" · 每天一題，兩個人各自回答，寫完再一起看。";
+  var t=todayStr(),me=state.me||"a",other=me==="a"?"b":"a";
+  var myName=me==="a"?nameA():nameB(),partnerName=me==="a"?nameB():nameA();
+  $("qDateLabel").textContent=t+" · 你寫你的，他寫他的；他寫好的會出現在下面，你不用幫他填。";
   $("dailyQ").textContent=currentQ();
-  $("labelAnsA").textContent=nameA()+" 的回答";
-  $("labelAnsB").textContent=nameB()+" 的回答";
-  var saved=state.answers[t];
-  if(saved&&qOffset===0){
-    $("ansA").value=saved.a||"";$("ansB").value=saved.b||"";
-    showAnswerSaved(saved);
-  }else{
-    $("answerSaved").classList.add("hidden");
-  }
+  var saved=state.answers[t]||{};
+  [["a",nameA()], ["b",nameB()]].forEach(function(pair){
+    var who=pair[0],isMe=who===me;
+    var field=$("fieldAns"+who.toUpperCase()),ta=$("ans"+who.toUpperCase());
+    field.classList.toggle("mine",isMe);field.classList.toggle("partner",!isMe);
+    field.style.order=isMe?"1":"2";
+    $("labelAns"+who.toUpperCase()).textContent=isMe?("我的回答 · "+pair[1]):(pair[1]+" 寫的");
+    $("badgeAns"+who.toUpperCase()).textContent=isMe?"✏️ 我來寫":"♥ 他寫的";
+    ta.readOnly=!isMe;ta.disabled=!isMe;
+    ta.setAttribute("aria-readonly",String(!isMe));
+    ta.placeholder=isMe?"寫給他看的一句話…":(partnerName+" 還沒寫，寫好會出現在這裡 ♥");
+    if(!(isMe&&ansDirty))ta.value=saved[who]||"";
+  });
+  if((saved.a||saved.b)&&qOffset===0)showAnswerSaved(saved);
+  else $("answerSaved").classList.add("hidden");
 }
+["ansA","ansB"].forEach(function(id){var el=$(id);if(el)el.addEventListener("input",function(){ansDirty=true;});});
 function showAnswerSaved(saved){
   var el=$("answerSaved");
-  el.innerHTML="<b>今天回答過了 ✓</b><br>"+esc(nameA())+"："+esc(saved.a||"（還沒寫）")+"<br>"+esc(nameB())+"："+esc(saved.b||"（還沒寫）");
+  var me=state.me||"a";el.innerHTML="<b>今天的我們 ♥</b><br>我（"+esc(me==="a"?nameA():nameB())+"）："+esc(saved[me]||"（還沒寫）")+"<br>"+esc(me==="a"?nameB():nameA())+"："+esc(saved[me==="a"?"b":"a"]||"（還沒寫，等他）");
   el.classList.remove("hidden");
 }
 $("saveAnswer").onclick=function(){
-  var t=todayStr();
-  state.answers[t]={q:currentQ(),a:$("ansA").value.trim(),b:$("ansB").value.trim()};
-  save();showAnswerSaved(state.answers[t]);sheetPost({action:"saveAnswer",date:t,q:state.answers[t].q,ansA:state.answers[t].a,ansB:state.answers[t].b});
-  toast("今天的回答存好了");
+  var t=todayStr(),me=state.me||"a";
+  var mine=$("ans"+me.toUpperCase()).value.trim();
+  if(!mine){toast("先寫一句你的回答喔 ♥");$("ans"+me.toUpperCase()).focus();return;}
+  var prev=state.answers[t]||{};
+  state.answers[t]={q:currentQ(),a:prev.a||"",b:prev.b||""};
+  state.answers[t][me]=mine;ansDirty=false;
+  save();renderQuestion();renderTimeline();
+  var payload={action:"saveAnswer",date:t,q:state.answers[t].q};
+  payload[me==="a"?"ansA":"ansB"]=mine;
+  sheetPost(payload);
+  toast("存好了，他那邊會看到 ♥");
 };
 $("anotherQ").onclick=function(){
-  qOffset++;$("ansA").value="";$("ansB").value="";renderQuestion();
+  qOffset++;ansDirty=false;renderQuestion();var me2=state.me||"a";$("ans"+me2.toUpperCase()).value="";ansDirty=true;
 };
 
 /* 抽籤共用 */
@@ -824,16 +874,19 @@ $("copyNote").onclick=function(){
 
 /* 心情 */
 function renderMoods(){
-  $("moodNameA").textContent=nameA()+" 今天";
-  $("moodNameB").textContent=nameB()+" 今天";
+  $("moodNameA").textContent=nameA()+" 今天"+(state.me==="a"?"（我）":"（他選的）");
+  $("moodNameB").textContent=nameB()+" 今天"+(state.me==="b"?"（我）":"（他選的）");
   var t=todayStr(),today=state.moods[t]||{};
   Array.prototype.forEach.call(document.querySelectorAll(".moods"),function(box){
     var who=box.dataset.who;
     box.innerHTML=MOODS.map(function(m){
       return '<button class="mood'+(today[who]===m[1]?" on":"")+'" data-mood="'+m[1]+'"><i>'+m[0]+'</i>'+m[1]+'</button>';
     }).join("");
+    box.parentNode.classList.toggle("partner",who!==state.me);
     Array.prototype.forEach.call(box.children,function(b){
+      b.disabled=who!==state.me;
       b.onclick=function(){
+        if(who!==state.me)return;
         if(!state.moods[t])state.moods[t]={};
         state.moods[t][who]=b.dataset.mood;
         save();renderMoods();sheetPost({action:"setMood",date:t,who:who,mood:b.dataset.mood});
@@ -988,7 +1041,7 @@ $("resetAll").onclick=function(){
 /* ================= 試算表同步（房間代碼） =================
    部署 Code.gs 後把 /exec 網址貼到 APPS_SCRIPT_URL，兩支手機用同一組房間代碼即同步。
    未填網址時維持本機模式，畫面會明說尚未同步，不假裝同步。 */
-var APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4bRoGMF5RE3NRGyTEb6ycGtDUgw7zCLkv61E3bovNR6D_H2cc7miG3qHwr0t4TM4/exec"; /* ← 部署後填入 */
+var APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4bRoGMF5RE3NRGyTEb6ycGtDUgw7zCLkv61E3bovNR6D_H2cc7miG3qHwr0t4TM4/exec";
 function syncReady(){return !!APPS_SCRIPT_URL && !!state.roomCode;}
 function setSyncStatus(msg){var el=$("syncStatus");if(el)el.innerHTML=msg;}
 function roomStatusText(){
@@ -1119,7 +1172,7 @@ function renderMeSeg(){
   Array.prototype.forEach.call($("meSeg").children,function(b){
     b.classList.toggle("on",b.dataset.me===state.me);
     b.textContent="我是"+(b.dataset.me==="a"?nameA():nameB());
-    b.onclick=function(){state.me=b.dataset.me;save();renderMeSeg();setSyncStatus(roomStatusText());toast("這支手機是 "+(state.me==="a"?nameA():nameB()));};
+    b.onclick=function(){state.me=b.dataset.me;ansDirty=false;save();renderMeSeg();renderQuestion();renderMoods();setSyncStatus(roomStatusText());toast("這支手機是 "+(state.me==="a"?nameA():nameB())+" ♥");};
   });
 }
 function renderNotes(){
